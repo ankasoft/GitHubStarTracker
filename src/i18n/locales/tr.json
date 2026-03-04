@@ -1,0 +1,93 @@
+{
+  "app": {
+    "name": "GitHub Star Tracker",
+    "tagline": "Starladığınız repoları takip edin ve izleyin"
+  },
+  "nav": {
+    "dashboard": "Ana Sayfa",
+    "following": "Takip Edilenler",
+    "trending": "Popüler",
+    "logout": "Çıkış Yap"
+  },
+  "landing": {
+    "title": "GitHub Starlarınızı Takip Edin",
+    "subtitle": "Star sayısı değişimlerini izleyin, README'leri görüntüleyin ve benzer repoları keşfedin",
+    "features": {
+      "title": "Özellikler",
+      "tracking": "Star Takibi",
+      "trackingDesc": "Starladığınız repoların zaman içindeki büyümesini görün",
+      "readme": "README Görüntüleyici",
+      "readmeDesc": "Proje dokümantasyonuna hızlıca erişin",
+      "similar": "Benzer Repolar",
+      "similarDesc": "İlgi alanlarınıza göre ilgili projeleri keşfedin",
+      "trending": "Popüler",
+      "trendingDesc": "Popüler repolardan haberdar olun"
+    },
+    "cta": "GitHub ile Giriş Yap"
+  },
+  "dashboard": {
+    "title": "Starladığınız Repolar",
+    "stats": {
+      "totalRepos": "Toplam Repo",
+      "totalStars": "Toplam Star",
+      "starChange": "Star Değişimi"
+    },
+    "filters": {
+      "search": "Repo ara...",
+      "language": "Tüm Diller",
+      "sort": "Sırala"
+    },
+    "sort": {
+      "name": "İsim",
+      "stars": "Star",
+      "updated": "Son Güncelleme",
+      "trend": "Popülerlik"
+    },
+    "empty": "Repo bulunamadı",
+    "noStars": "Henüz hiç repo starlamadınız",
+    "lastSync": "Son senkronizasyon",
+    "syncNow": "Şimdi Senkronize Et",
+    "viewOptions": {
+      "grid": "Izgara Görünümü",
+      "list": "Liste Görünümü"
+    }
+  },
+  "repo": {
+    "stars": "star",
+    "forks": "fork",
+    "issues": "issue",
+    "readme": "README",
+    "similarRepos": "Benzer Repolar",
+    "noDescription": "Açıklama yok",
+    "openIssues": "açık issue",
+    "lastUpdated": "Son güncelleme",
+    "viewOnGitHub": "GitHub'da Görüntüle",
+    "starredAt": "Starlandı"
+  },
+  "trend": {
+    "up": "yükseliş",
+    "down": "düşüş",
+    "stable": "sabit"
+  },
+  "common": {
+    "loading": "Yükleniyor...",
+    "error": "Hata",
+    "retry": "Tekrar Dene",
+    "cancel": "İptal",
+    "save": "Kaydet",
+    "close": "Kapat",
+    "back": "Geri"
+  },
+  "errors": {
+    "authFailed": "Kimlik doğrulama başarısız. Lütfen tekrar deneyin.",
+    "fetchFailed": "Veri alınamadı. Lütfen bağlantınızı kontrol edin.",
+    "rateLimit": "GitHub API limitine ulaşıldı. Lütfen daha sonra tekrar deneyin.",
+    "notFound": "Repo bulunamadı",
+    "unknown": "Beklenmeyen bir hata oluştu"
+  },
+  "theme": {
+    "light": "Açık",
+    "dark": "Koyu",
+    "system": "Sistem"
+  }
+}

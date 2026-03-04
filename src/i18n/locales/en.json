@@ -1,0 +1,93 @@
+{
+  "app": {
+    "name": "GitHub Star Tracker",
+    "tagline": "Track and monitor your starred repositories"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "following": "Following",
+    "trending": "Trending",
+    "logout": "Logout"
+  },
+  "landing": {
+    "title": "Track Your GitHub Stars",
+    "subtitle": "Monitor star count changes, view READMEs, and discover similar repositories",
+    "features": {
+      "title": "Features",
+      "tracking": "Star Tracking",
+      "trackingDesc": "See how your starred repos grow over time",
+      "readme": "README Viewer",
+      "readmeDesc": "Quickly access project documentation",
+      "similar": "Similar Repos",
+      "similarDesc": "Discover related projects based on your interests",
+      "trending": "Trending",
+      "trendingDesc": "Stay updated with popular repositories"
+    },
+    "cta": "Login with GitHub"
+  },
+  "dashboard": {
+    "title": "Your Starred Repositories",
+    "stats": {
+      "totalRepos": "Total Repos",
+      "totalStars": "Total Stars",
+      "starChange": "Star Change"
+    },
+    "filters": {
+      "search": "Search repositories...",
+      "language": "All Languages",
+      "sort": "Sort by"
+    },
+    "sort": {
+      "name": "Name",
+      "stars": "Stars",
+      "updated": "Last Updated",
+      "trend": "Trending"
+    },
+    "empty": "No repositories found",
+    "noStars": "You haven't starred any repositories yet",
+    "lastSync": "Last synced",
+    "syncNow": "Sync Now",
+    "viewOptions": {
+      "grid": "Grid View",
+      "list": "List View"
+    }
+  },
+  "repo": {
+    "stars": "stars",
+    "forks": "forks",
+    "issues": "issues",
+    "readme": "README",
+    "similarRepos": "Similar Repositories",
+    "noDescription": "No description provided",
+    "openIssues": "open issues",
+    "lastUpdated": "Last updated",
+    "viewOnGitHub": "View on GitHub",
+    "starredAt": "Starred at"
+  },
+  "trend": {
+    "up": "up",
+    "down": "down",
+    "stable": "stable"
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "Error",
+    "retry": "Retry",
+    "cancel": "Cancel",
+    "save": "Save",
+    "close": "Close",
+    "back": "Back"
+  },
+  "errors": {
+    "authFailed": "Authentication failed. Please try again.",
+    "fetchFailed": "Failed to fetch data. Please check your connection.",
+    "rateLimit": "GitHub API rate limit exceeded. Please try again later.",
+    "notFound": "Repository not found",
+    "unknown": "An unexpected error occurred"
+  },
+  "theme": {
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  }
+}
