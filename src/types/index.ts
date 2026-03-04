@@ -82,3 +82,10 @@ export interface SimilarRepo {
   similarityScore: number;
   matchReasons: string[];
 }
+
+export interface RepoTag {
+  id: string;
+  name: string;
+  color: string;
+  repoIds: string[];
+}

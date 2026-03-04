@@ -36,6 +36,7 @@
     "filters": {
       "search": "Search repositories...",
       "language": "All Languages",
+      "tag": "All Tags",
       "sort": "Sort by"
     },
     "sort": {
@@ -90,5 +91,14 @@
     "light": "Light",
     "dark": "Dark",
     "system": "System"
+  },
+  "tags": {
+    "tagName": "Tag Name",
+    "placeholder": "e.g., favorite, work, learning",
+    "color": "Color",
+    "create": "Create Tag",
+    "addExisting": "Or add existing tag:",
+    "remove": "Remove tag",
+    "confirmDelete": "Are you sure you want to delete this tag?"
   }
 }

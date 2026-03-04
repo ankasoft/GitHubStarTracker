@@ -2,7 +2,7 @@ import { useEffect, useState, useMemo } from 'react';
 import { useRepoStore } from '../stores/repoStore';
 import { useAuthStore } from '../stores/authStore';
 import { githubApi } from '../services/github';
-import { saveRepos, updateRepoLastChecked, getPreviousStarCount } from '../services/db';
+import { saveRepos, updateRepoLastChecked, getPreviousStarCount, getTags, getTagsForRepo } from '../services/db';
 import { RepoGrid } from '../components/repo/RepoGrid';
 import { RepoList } from '../components/repo/RepoList';
 import { RepoDetail } from '../components/repo/RepoDetail';
@@ -24,6 +24,9 @@ export function Dashboard() {
   const [selectedRepo, setSelectedRepo] = useState<Repo | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedLanguage, setSelectedLanguage] = useState<string>('');
+  const [selectedTag, setSelectedTag] = useState<string>('');
+  const [allTags, setAllTags] = useState<Array<{ id: string; name: string; color: string }>>([]);
+  const [repoTags, setRepoTags] = useState<Record<string, Array<{ id: string; name: string; color: string }>>>({});
   const [isInitialLoad, setIsInitialLoad] = useState(true);
 
   const fetchRepos = async (showToast = false) => {
@@ -71,6 +74,24 @@ export function Dashboard() {
     }
   }, [token]);
 
+  useEffect(() => {
+    const loadTags = async () => {
+      const tags = await getTags();
+      setAllTags(tags.map((t) => ({ id: t.id, name: t.name, color: t.color })));
+      
+      const repoTagMap: Record<string, Array<{ id: string; name: string; color: string }>> = {};
+      for (const repo of repos) {
+        const tags = await getTagsForRepo(repo.id.toString());
+        repoTagMap[repo.id.toString()] = tags.map((t) => ({ id: t.id, name: t.name, color: t.color }));
+      }
+      setRepoTags(repoTagMap);
+    };
+    
+    if (repos.length > 0) {
+      loadTags();
+    }
+  }, [repos]);
+
   const languages = useMemo(() => {
     const langs = new Set(repos.map((r) => r.language).filter(Boolean));
     return Array.from(langs) as string[];
@@ -84,10 +105,12 @@ export function Dashboard() {
         repo.owner.login.toLowerCase().includes(searchQuery.toLowerCase());
 
       const matchesLanguage = !selectedLanguage || repo.language === selectedLanguage;
+      
+      const matchesTag = !selectedTag || (repoTags[repo.id.toString()]?.some(t => t.id === selectedTag));
 
-      return matchesSearch && matchesLanguage;
+      return matchesSearch && matchesLanguage && matchesTag;
     });
-  }, [repos, searchQuery, selectedLanguage]);
+  }, [repos, searchQuery, selectedLanguage, selectedTag, repoTags]);
 
   const totalStars = repos.reduce((sum, r) => sum + r.stargazers_count, 0);
   const totalStarChange = repos.reduce(
@@ -173,6 +196,19 @@ export function Dashboard() {
             ))}
           </select>
 
+          <select
+            value={selectedTag}
+            onChange={(e) => setSelectedTag(e.target.value)}
+            className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+          >
+            <option value="">{t('dashboard.filters.tag')}</option>
+            {allTags.map((tag) => (
+              <option key={tag.id} value={tag.id}>
+                {tag.name}
+              </option>
+            ))}
+          </select>
+
           <div className="flex items-center gap-2 ml-auto">
             <Button
               variant={viewMode === 'grid' ? 'primary' : 'outline'}
@@ -213,9 +249,9 @@ export function Dashboard() {
           </p>
         </div>
       ) : viewMode === 'grid' ? (
-        <RepoGrid repos={filteredRepos} onRepoClick={setSelectedRepo} />
+        <RepoGrid repos={filteredRepos} onRepoClick={setSelectedRepo} repoTags={repoTags} />
       ) : (
-        <RepoList repos={filteredRepos} onRepoClick={setSelectedRepo} />
+        <RepoList repos={filteredRepos} onRepoClick={setSelectedRepo} repoTags={repoTags} />
       )}
 
       {selectedRepo && (

@@ -9,16 +9,17 @@ interface RepoListProps {
       direction: 'up' | 'down' | 'stable';
     };
   })[];
+  repoTags?: Record<string, Array<{ id: string; name: string; color: string }>>;
   onRepoClick: (repo: Repo) => void;
 }
 
-export function RepoList({ repos, onRepoClick }: RepoListProps) {
+export function RepoList({ repos, repoTags = {}, onRepoClick }: RepoListProps) {
   return (
     <div className="space-y-3">
       {repos.map((repo) => (
         <RepoCard
           key={repo.id}
-          repo={repo}
+          repo={{ ...repo, tags: repoTags[repo.id.toString()] || [] }}
           viewMode="list"
           onClick={() => onRepoClick(repo)}
         />

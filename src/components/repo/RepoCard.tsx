@@ -1,6 +1,7 @@
 import type { Repo } from '../../types';
 import { formatDistanceToNow } from 'date-fns';
 import clsx from 'clsx';
+import { getTailwindColorClasses } from '../../utils/tagColors';
 
 interface RepoCardProps {
   repo: Repo & {
@@ -9,6 +10,7 @@ interface RepoCardProps {
       percentage: number;
       direction: 'up' | 'down' | 'stable';
     };
+    tags?: Array<{ id: string; name: string; color: string }>;
   };
   viewMode?: 'grid' | 'list';
   onClick: () => void;
@@ -108,6 +110,19 @@ export function RepoCard({ repo, viewMode = 'grid', onClick }: RepoCardProps) {
       <p className="text-gray-600 dark:text-gray-300 text-sm mb-4 line-clamp-2 min-h-[2.5rem]">
         {repo.description || 'No description provided'}
       </p>
+
+      {repo.tags && repo.tags.length > 0 && (
+        <div className="flex flex-wrap gap-2 mb-4">
+          {repo.tags.map((tag) => (
+            <span
+              key={tag.id}
+              className={`px-2.5 py-0.5 rounded-full text-xs font-medium ${getTailwindColorClasses(tag.color)}`}
+            >
+              {tag.name}
+            </span>
+          ))}
+        </div>
+      )}
 
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
