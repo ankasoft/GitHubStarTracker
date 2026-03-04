@@ -36,6 +36,7 @@
     "filters": {
       "search": "Repo ara...",
       "language": "Tüm Diller",
+      "tag": "Tüm Etiketler",
       "sort": "Sırala"
     },
     "sort": {
@@ -90,5 +91,14 @@
     "light": "Açık",
     "dark": "Koyu",
     "system": "Sistem"
+  },
+  "tags": {
+    "tagName": "Etiket Adı",
+    "placeholder": "örn: favori, iş, öğrenme",
+    "color": "Renk",
+    "create": "Etiket Oluştur",
+    "addExisting": "Veya mevcut etiket ekle:",
+    "remove": "Etiketi kaldır",
+    "confirmDelete": "Bu etiketi silmek istediğinize emin misiniz?"
   }
 }

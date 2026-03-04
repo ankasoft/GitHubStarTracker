@@ -4,6 +4,7 @@ import ReactMarkdown from 'react-markdown';
 import type { Repo } from '../../types';
 import { SimilarRepos } from './SimilarRepos';
 import { StarHistoryChart } from './StarHistoryChart';
+import { TagManager } from './TagManager';
 import { formatDistanceToNow } from 'date-fns';
 import { githubApi } from '../../services/github';
 import { Loader } from '../common/Loader';
@@ -117,6 +118,13 @@ export function RepoDetail({ repo, isOpen, onClose }: RepoDetailProps) {
                     ))}
                   </div>
                 )}
+
+                <div className="mb-6">
+                  <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                    Tags
+                  </h3>
+                  <TagManager repoId={repo.id.toString()} />
+                </div>
 
                 <div className="flex gap-2 mb-6 border-b border-gray-200 dark:border-gray-700">
                   <button
