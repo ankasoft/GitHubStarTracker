@@ -23,7 +23,8 @@
       "trending": "Popüler",
       "trendingDesc": "Popüler repolardan haberdar olun"
     },
-    "cta": "GitHub ile Giriş Yap"
+    "cta": "GitHub ile Giriş Yap",
+    "privacy": "🔒 Verileriniz tarayıcınızda yerel olarak saklanır. Sunucularda hiçbir veri toplamaz veya saklamayız."
   },
   "dashboard": {
     "title": "Starladığınız Repolar",

@@ -101,6 +101,12 @@ export function GitHubLogin() {
             </p>
           </div>
         </div>
+
+        <div className="mt-12 pt-8 border-t border-gray-200 dark:border-gray-700">
+          <p className="text-sm text-gray-500 dark:text-gray-400">
+            {t('landing.privacy')}
+          </p>
+        </div>
       </div>
     </div>
   );
