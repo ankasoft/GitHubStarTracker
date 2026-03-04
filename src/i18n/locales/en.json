@@ -23,7 +23,8 @@
       "trending": "Trending",
       "trendingDesc": "Stay updated with popular repositories"
     },
-    "cta": "Login with GitHub"
+    "cta": "Login with GitHub",
+    "privacy": "🔒 Your data is stored locally in your browser. We don't collect or store any data on servers."
   },
   "dashboard": {
     "title": "Your Starred Repositories",
